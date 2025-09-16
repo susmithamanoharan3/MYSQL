@@ -1,0 +1,61 @@
+use college;
+-- Students Table
+CREATE TABLE Students (
+    student_id INT PRIMARY KEY,
+    name VARCHAR(50),
+    course_id INT
+);
+
+-- Courses Table
+CREATE TABLE Courses (
+    course_id INT PRIMARY KEY,
+    course_name VARCHAR(50)
+);
+
+-- Subjects Table
+CREATE TABLE Subjects (
+    subject_id INT PRIMARY KEY,
+    subject_name VARCHAR(50),
+    course_id INT
+);
+
+-- Marks Table
+CREATE TABLE Marks (
+    mark_id INT PRIMARY KEY,
+    student_id INT,
+    subject_id INT,
+    marks INT,
+    FOREIGN KEY (student_id) REFERENCES Students(student_id),
+    FOREIGN KEY (subject_id) REFERENCES Subjects(subject_id)
+);
+-- Courses
+INSERT INTO Courses VALUES (1, 'B.Sc Computer Science');
+INSERT INTO Courses VALUES (2, 'B.Com');
+
+-- Students
+INSERT INTO Students VALUES (101, 'Arun', 1);
+INSERT INTO Students VALUES (102, 'Divya', 1);
+INSERT INTO Students VALUES (103, 'Karthik', 2);
+
+-- Subjects (must exist before Marks)
+INSERT INTO Subjects VALUES (1, 'C Programming', 1);
+INSERT INTO Subjects VALUES (2, 'Database Systems', 1);
+INSERT INTO Subjects VALUES (3, 'Accounting', 2);
+INSERT INTO Subjects VALUES (4, 'Business Law', 2);
+
+-- Marks (now works fine ✅)
+INSERT INTO Marks VALUES (1, 101, 1, 85);
+INSERT INTO Marks VALUES (2, 101, 2, 90);
+INSERT INTO Marks VALUES (3, 102, 1, 75);
+INSERT INTO Marks VALUES (4, 102, 2, 88);
+INSERT INTO Marks VALUES (5, 103, 3, 92);
+INSERT INTO Marks VALUES (6, 103, 4, 81);
+SELECT s.name AS Student_Name,
+       c.course_name AS Course,
+       sub.subject_name AS Subject,
+       m.marks AS Marks
+FROM Students s
+JOIN Courses c ON s.course_id = c.course_id
+JOIN Marks m ON s.student_id = m.student_id
+JOIN Subjects sub ON m.subject_id = sub.subject_id;
+
